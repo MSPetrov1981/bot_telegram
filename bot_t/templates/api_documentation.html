@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ title }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+        .endpoint { border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .method { display: inline-block; padding: 5px 10px; background: #007bff; color: white; border-radius: 3px; font-weight: bold; }
+        .url { font-family: monospace; color: #28a745; font-size: 1.1em; }
+        h1 { color: #333; }
+        h2 { color: #555; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+    </style>
+</head>
+<body>
+    <h1>🤖 Bot Constructor API Documentation</h1>
+    
+    <h2>Основные эндпоинты</h2>
+    
+    {% for endpoint in endpoints %}
+    <div class="endpoint">
+        <span class="method">{{ endpoint.methods }}</span>
+        <span class="url">{{ endpoint.url }}</span>
+        <p><strong>{{ endpoint.name }}</strong> - {{ endpoint.description }}</p>
+    </div>
+    {% endfor %}
+    
+    <h2>Аутентификация</h2>
+    <p>Для доступа к API требуется аутентификация через сессии Django или Basic Authentication.</p>
+    
+    <h2>Примеры использования</h2>
+    <pre>
+// Получение списка ботов
+fetch('/api/bots/', {
+    headers: {
+        'Authorization': 'Basic ' + btoa('username:password')
+    }
+})
+.then(response => response.json())
+.then(data => console.log(data));
+    </pre>
+    
+    <h2>Дополнительные ссылки</h2>
+    <ul>
+        <li><a href="/">Главная страница API</a></li>
+        <li><a href="/status/">Статус API</a></li>
+        <li><a href="/admin/">Админ-панель</a></li>
+    </ul>
+</body>
+</html>
